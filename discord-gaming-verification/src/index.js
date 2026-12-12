@@ -2315,15 +2315,14 @@ client.once('clientReady', async () => {
 
     // Automated Live Server Stats channels sync (every 10 minutes)
     setTimeout(() => updateServerStats(guild), 30 * 1000);
-    setInterval(() => updateServerStats(guild), 10 * 60 * 1000);
+    // Server stats now live in #🎮・control-center (archived voice stat channels disabled)
 
     // Automated Daily 6:00 PM Gaming Meme Drop check (every 15 minutes)
     setTimeout(() => checkDailyMemeDrop(guild), 45 * 1000);
     setInterval(() => checkDailyMemeDrop(guild), 15 * 60 * 1000);
 
     // Automated Reddit LFG feed polling (every 1 hour)
-    setTimeout(() => pollRedditLfgFeed(guild), 60 * 1000);
-    setInterval(() => pollRedditLfgFeed(guild), 60 * 60 * 1000);
+    // Automated Reddit LFG feed disabled (archived; use /lfg in #🎯・find-squad)
 
     // Automated PC Hardware & Gear Deals polling (every 1 hour)
     setTimeout(() => pollPCHardwareDeals(guild), 75 * 1000);
