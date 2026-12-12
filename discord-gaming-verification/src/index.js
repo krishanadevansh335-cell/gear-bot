@@ -228,7 +228,7 @@ async function begin(member) {
 
     const welcomeEmbed = new EmbedBuilder()
       .setColor(0x5865F2)
-      .setTitle(`✨ 🎉 WELCOME TO GAMING SHAMING, ${member.displayName}! 🎉 ✨`)
+      .setTitle(`✨ 🎉 WELCOME TO GAMING CONTROL CENTER, ${member.displayName}! 🎉 ✨`)
       .setDescription([
         `Hey <@${member.id}>! **Thank you so much for joining our community!** 🙌💫 We are super hyped to have you here!`,
         '',
@@ -247,7 +247,7 @@ async function begin(member) {
     }
 
     await welcomeCh.send({
-      content: `🎉✨ **WELCOME <@${member.id}>!** Thank you for joining **GAMING SHAMING**! 🎮🔥 Please head to <#${verifyCh.id}> to unlock all channels:`,
+      content: `🎉✨ **WELCOME <@${member.id}>!** Thank you for joining **GAMING CONTROL CENTER**! 🎮🔥 Please head to <#${verifyCh.id}> to unlock all channels:`,
       embeds: [welcomeEmbed],
       components: [jumpRow],
       allowedMentions: { parse: [], users: [member.id] }
@@ -262,7 +262,7 @@ async function begin(member) {
       .setColor(0x00E5FF)
       .setTitle(`🛡️ GAMER GEAR VERIFICATION CHECKPOINT ✨`)
       .setDescription([
-        `Welcome <@${member.id}>! **Thank you for joining GAMING SHAMING!** 🎮🎉`,
+        `Welcome <@${member.id}>! **Thank you for joining GAMING CONTROL CENTER!** 🎮🎉`,
         '',
         'Click **Start Verification** below to configure your gamer card:',
         '• 🔞 **Age Classification** (18+ / Teen)',
@@ -291,7 +291,7 @@ async function begin(member) {
 
   // 3. Optional friendly direct message (fails silently if member has DMs disabled)
   member.send?.({
-    content: `🎉 **Thank you for joining GAMING SHAMING, ${member.displayName}!** ✨🎮\n\nTo unlock all channels, please complete your Gamer Gear verification here:\n👉 <https://discord.com/channels/${guild.id}/${verifyCh?.id || ''}>\n\nWe look forward to gaming with you! 🚀🔥`
+    content: `🎉 **Thank you for joining GAMING CONTROL CENTER, ${member.displayName}!** ✨🎮\n\nTo unlock all channels, please complete your Gamer Gear verification here:\n👉 <https://discord.com/channels/${guild.id}/${verifyCh?.id || ''}>\n\nWe look forward to gaming with you! 🚀🔥`
   }).catch(() => {});
 }
 
@@ -671,7 +671,7 @@ client.on('guildMemberAdd', member => {
     try {
       const dmEmbed = new EmbedBuilder()
         .setColor(0x00F0FF)
-        .setTitle(`👋 Welcome to GAMING SHAMING, ${member.displayName}!`)
+        .setTitle(`👋 Welcome to GAMING CONTROL CENTER, ${member.displayName}!`)
         .setDescription([
           'We are glad to have you in our community!',
           '',
@@ -684,7 +684,7 @@ client.on('guildMemberAdd', member => {
           '',
           '*Game on! 🚀*'
         ].join('\n'))
-        .setFooter({ text: 'GAMING SHAMING • Automated Guide' });
+        .setFooter({ text: 'GAMING CONTROL CENTER • Automated Guide' });
 
       await member.send({ embeds: [dmEmbed] }).catch(() => {});
     } catch (_) {}
@@ -938,7 +938,7 @@ function buildXpProgressBar(xp) {
         : ['No XP recorded yet. Play Daily Trivia or vote on Meme Drops to earn points!'];
       const embed = new EmbedBuilder()
         .setColor(0xFFD700)
-        .setTitle('🏆 GAMING SHAMING • XP LEADERBOARD')
+        .setTitle('🏆 GAMING CONTROL CENTER • XP LEADERBOARD')
         .setDescription(lines.join('\n'))
         .setFooter({ text: 'Top 10 Community Members' })
         .setTimestamp();
@@ -1023,7 +1023,7 @@ function buildXpProgressBar(xp) {
               `💡 **Gaming Fact:** *${trivia.fact}*`,
               `📈 **Level ${xpRes.level}:** ${buildXpProgressBar(xpRes.xp)}`
             ].join('\n'))
-            .setFooter({ text: 'Next daily trivia drop coming soon • GAMING SHAMING' })
+            .setFooter({ text: 'Next daily trivia drop coming soon • GAMING CONTROL CENTER' })
             .setTimestamp();
 
           try {
@@ -1694,7 +1694,7 @@ function buildXpProgressBar(xp) {
           }).catch(() => {});
 
           await safeEditOrReply(interaction, {
-            content: `✅ Your marketplace listing for **${data.item}** has been published in <#${marketCh.id}>!\n⚠️ **Reminder:** Please reply in your thread with a handwritten timestamp photo (\`Username\` + \`GAMING SHAMING\` + \`Date\`) to verify ownership.`,
+            content: `✅ Your marketplace listing for **${data.item}** has been published in <#${marketCh.id}>!\n⚠️ **Reminder:** Please reply in your thread with a handwritten timestamp photo (\`Username\` + \`GAMING CONTROL CENTER\` + \`Date\`) to verify ownership.`,
             components: []
           });
         } else {
@@ -1903,7 +1903,7 @@ function buildXpProgressBar(xp) {
         .setColor(0xF1C40F)
         .setTitle('🏆 RATE MY SETUP // COMMUNITY HALL OF FAME')
         .setDescription(desc)
-        .setFooter({ text: 'Voted by the community with 🔟 God Tier reactions • GAMING SHAMING' })
+        .setFooter({ text: 'Voted by the community with 🔟 God Tier reactions • GAMING CONTROL CENTER' })
         .setTimestamp();
 
       if (top5[0]?.img) embed.setImage(top5[0].img);
@@ -1946,7 +1946,7 @@ function buildXpProgressBar(xp) {
           'Their rig stands as the highest-voted battlestation in the server. Check out their setup in <#' + IDS.RATE_SETUP_CHANNEL_ID + '>!'
         ].join('\n'))
         .setThumbnail(targetMember.displayAvatarURL())
-        .setFooter({ text: 'GAMING SHAMING • Battlestation Royalty' })
+        .setFooter({ text: 'GAMING CONTROL CENTER • Battlestation Royalty' })
         .setTimestamp();
 
       const setupCh = interaction.guild.channels.cache.get(IDS.RATE_SETUP_CHANNEL_ID);
@@ -2305,7 +2305,7 @@ async function pollLiveGameDeals(guild) {
               '• **Cost:** **`FREE (100% OFF)`**',
               '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
             ].join('\n'))
-            .setFooter({ text: 'GAMING SHAMING • Instant Freebie Alerts' })
+            .setFooter({ text: 'GAMING CONTROL CENTER • Instant Freebie Alerts' })
             .setTimestamp();
 
           if (imgObj) embed.setImage(imgObj.url);
@@ -2389,7 +2389,7 @@ async function pollLiveGameDeals(guild) {
               '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
             ].join('\n'))
             .setImage(deal.header_image)
-            .setFooter({ text: 'GAMING SHAMING • Verified 60%+ Game Deals' })
+            .setFooter({ text: 'GAMING CONTROL CENTER • Verified 60%+ Game Deals' })
             .setTimestamp();
 
           const storeBtn = new ButtonBuilder()
@@ -2495,10 +2495,10 @@ async function dropDailyMeme(guild, dateKey) {
 
     const embed = new EmbedBuilder()
       .setColor(0x00F0FF)
-      .setAuthor({ name: 'GAMING SHAMING // DAILY COMMUNITY MEME DROP', iconURL: guild.iconURL() || undefined })
+      .setAuthor({ name: 'GAMING CONTROL CENTER // DAILY COMMUNITY MEME DROP', iconURL: guild.iconURL() || undefined })
       .setTitle(`😂 ${meme.title}`)
       .setImage(meme.url)
-      .setFooter({ text: `GAMING SHAMING • Daily 6:00 PM Drop [${dateKey}] • r/${meme.subreddit} (👍 ${meme.ups.toLocaleString()} upvotes)` })
+      .setFooter({ text: `GAMING CONTROL CENTER • Daily 6:00 PM Drop [${dateKey}] • r/${meme.subreddit} (👍 ${meme.ups.toLocaleString()} upvotes)` })
       .setTimestamp();
 
     const row = new ActionRowBuilder().addComponents(
@@ -2615,7 +2615,7 @@ async function pollRedditLfgFeed(guild) {
             `• **Author:** [\`u/${author}\`](https://reddit.com/user/${author})`,
             '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
           ].join('\n'))
-          .setFooter({ text: 'GAMING SHAMING • Live Gamer Matchmaking Feed' })
+          .setFooter({ text: 'GAMING CONTROL CENTER • Live Gamer Matchmaking Feed' })
           .setTimestamp();
 
         const row = new ActionRowBuilder().addComponents(
@@ -2745,7 +2745,7 @@ async function pollPCHardwareDeals(guild) {
                 '',
                 '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
               ].join('\n'))
-              .setFooter({ text: 'GAMING SHAMING • India PC Gear Radar (Min 60% OFF)' })
+              .setFooter({ text: 'GAMING CONTROL CENTER • India PC Gear Radar (Min 60% OFF)' })
               .setTimestamp();
 
             const row = new ActionRowBuilder().addComponents(

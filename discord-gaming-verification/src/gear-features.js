@@ -166,7 +166,7 @@ export function buildPresetEmbed(presetKey) {
 
   return new EmbedBuilder()
     .setColor(p.color)
-    .setAuthor({ name: `GAMING SHAMING // INDIAN PC RIG ARCHITECT`, iconURL: 'https://cdn-icons-png.flaticon.com/512/879/879757.png' })
+    .setAuthor({ name: `GAMING CONTROL CENTER // INDIAN PC RIG ARCHITECT`, iconURL: 'https://cdn-icons-png.flaticon.com/512/879/879757.png' })
     .setTitle(`🖥️ ${p.title} (${p.price})`)
     .setDescription([
       `**Category:** \`${p.tier}\``,
@@ -185,7 +185,7 @@ export function buildPresetEmbed(presetKey) {
       '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
       `🚀 **Upgrade Path:** *${p.upgradePath}*`
     ].join('\n'))
-    .setFooter({ text: 'Prices verified across MDComputers, Vedant, EliteHubs & Amazon.in • GAMING SHAMING' })
+    .setFooter({ text: 'Prices verified across MDComputers, Vedant, EliteHubs & Amazon.in • GAMING CONTROL CENTER' })
     .setTimestamp();
 }
 
@@ -267,9 +267,9 @@ export function formatMarketEmbed(data, author) {
       '',
       '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
       '⚠️ **Scam Prevention Reminder:**',
-      '• Seller must post a handwritten timestamp photo in the discussion thread below (`Username` + `GAMING SHAMING` + `Date`).',
+      '• Seller must post a handwritten timestamp photo in the discussion thread below (`Username` + `GAMING CONTROL CENTER` + `Date`).',
       '• Never transfer funds via UPI advance before verifying working proof & identity!'
     ].join('\n'))
-    .setFooter({ text: 'GAMING SHAMING • Verified Indian Gamer Marketplace' })
+    .setFooter({ text: 'GAMING CONTROL CENTER • Verified Indian Gamer Marketplace' })
     .setTimestamp();
 }

@@ -47,7 +47,7 @@ export async function handleChatXp(message, db) {
       // Send Level Up embed
       const levelEmbed = new EmbedBuilder()
         .setColor(0x00F0FF)
-        .setAuthor({ name: 'LEVEL UP! • GAMING SHAMING STANDING', iconURL: message.author.displayAvatarURL() })
+        .setAuthor({ name: 'LEVEL UP! • GAMING CONTROL CENTER STANDING', iconURL: message.author.displayAvatarURL() })
         .setDescription(`🎉 GG <@${userId}>! You've advanced to **Level ${result.level}**!\nTotal XP: \`${result.xp.toLocaleString()}\` XP`)
         .setFooter({ text: 'Keep chatting, sharing clips & squadding up to reach 💎 Immortal Legend!' });
 
@@ -79,7 +79,7 @@ export function buildRankCard(user, profile, rankIndex, totalMembers) {
 
   const embed = new EmbedBuilder()
     .setColor(0xFFB703)
-    .setAuthor({ name: `GAMING SHAMING // OPERATIVE DOSSIER`, iconURL: user.displayAvatarURL() })
+    .setAuthor({ name: `GAMING CONTROL CENTER // OPERATIVE DOSSIER`, iconURL: user.displayAvatarURL() })
     .setTitle(`📈 ${user.displayName || user.username}'s Standing`)
     .setDescription([
       `**Title:** **${rankTitle}** (Level ${level})`,
@@ -109,7 +109,7 @@ export function buildRankCard(user, profile, rankIndex, totalMembers) {
       }
     )
     .setThumbnail(user.displayAvatarURL({ size: 256 }))
-    .setFooter({ text: 'Power by GAMING SHAMING • SQLite Native Level Engine' })
+    .setFooter({ text: 'Power by GAMING CONTROL CENTER • SQLite Native Level Engine' })
     .setTimestamp();
 
   return embed;
@@ -134,14 +134,14 @@ export function buildLeaderboardCard(entries, requesterId) {
 
   return new EmbedBuilder()
     .setColor(0x00F0FF)
-    .setAuthor({ name: 'GAMING SHAMING // HALL OF FAME', iconURL: 'https://cdn-icons-png.flaticon.com/512/3176/3176396.png' })
+    .setAuthor({ name: 'GAMING CONTROL CENTER // HALL OF FAME', iconURL: 'https://cdn-icons-png.flaticon.com/512/3176/3176396.png' })
     .setTitle('🏆 TOP COMMUNITY ESPORTS LEADERBOARD')
     .setDescription(
       lines.length > 0
         ? lines.join('\n\n')
         : '*No ranked activity recorded yet. Start chatting in gaming channels to claim #1!*'
     )
-    .setFooter({ text: 'Ranks update dynamically in real time • GAMING SHAMING' })
+    .setFooter({ text: 'Ranks update dynamically in real time • GAMING CONTROL CENTER' })
     .setTimestamp();
 }
 
@@ -228,7 +228,7 @@ export function evaluateRig(cpuInput, gpuInput, targetRes = '1440p') {
       `• **Recommended RAM Pairing:** 32GB (2x16GB) DDR5 6000MHz or DDR4 3200MHz`,
       `• **Indian Retail Headroom:** Safe for hot Indian summer ambient temperatures (35°C–42°C)`
     ].join('\n'))
-    .setFooter({ text: 'Verified calculation based on real power spikes and GPU architecture tests • GAMING SHAMING' })
+    .setFooter({ text: 'Verified calculation based on real power spikes and GPU architecture tests • GAMING CONTROL CENTER' })
     .setTimestamp();
 
   return embed;
@@ -343,7 +343,7 @@ export function getRandomTrivia() {
 export function buildTriviaPayload(trivia) {
   const embed = new EmbedBuilder()
     .setColor(0x00F0FF)
-    .setAuthor({ name: 'GAMING SHAMING // DAILY GAMING TRIVIA', iconURL: 'https://cdn-icons-png.flaticon.com/512/3408/3408594.png' })
+    .setAuthor({ name: 'GAMING CONTROL CENTER // DAILY GAMING TRIVIA', iconURL: 'https://cdn-icons-png.flaticon.com/512/3408/3408594.png' })
     .setTitle(`🎮 GAMER QUIZ: Think you know your games?`)
     .setDescription([
       `### ❓ ${trivia.q}`,
@@ -417,14 +417,14 @@ export async function handleMarketplaceMessage(message) {
       if (thread) {
         const shieldEmbed = new EmbedBuilder()
           .setColor(0xEF4444)
-          .setAuthor({ name: 'GAMING SHAMING // MARKETPLACE FRAUD SHIELD' })
+          .setAuthor({ name: 'GAMING CONTROL CENTER // MARKETPLACE FRAUD SHIELD' })
           .setTitle('🛡️ VERIFIED HARDWARE TRADING SAFETY CHECKLIST')
           .setDescription([
             'To protect both buyers and sellers against fraud, please adhere to these rules:',
             '',
             '1. 📸 **Handwritten Timestamp Photo Required:**',
             '   Seller must post a clear photo of the item with a handwritten piece of paper showing:',
-            '   `Discord Username` + `GAMING SHAMING` + `Today\'s Date`.',
+            '   `Discord Username` + `GAMING CONTROL CENTER` + `Today\'s Date`.',
             '',
             '2. ⚙️ **Working Proof Benchmarks:**',
             '   • GPUs: FurMark / 3DMark TimeSpy / GPU-Z screenshot.',
