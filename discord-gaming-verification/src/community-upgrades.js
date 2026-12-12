@@ -370,7 +370,20 @@ export function buildTriviaPayload(trivia) {
     );
   });
 
-  return { embed, row };
+  const statsRow = new ActionRowBuilder().addComponents(
+    new ButtonBuilder()
+      .setCustomId('check_my_points')
+      .setLabel('My Points & Level')
+      .setEmoji('📊')
+      .setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder()
+      .setCustomId('check_leaderboard')
+      .setLabel('Leaderboard')
+      .setEmoji('🏆')
+      .setStyle(ButtonStyle.Secondary)
+  );
+
+  return { embed, row, statsRow };
 }
 
 // ── Feature 5: Marketplace Anti-Scam Shield ────────────────────────────────────

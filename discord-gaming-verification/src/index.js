@@ -903,6 +903,73 @@ client.on('interactionCreate', async interaction => {
       return;
     }
 
+const memeVotes = new Set();
+
+function buildXpProgressBar(xp) {
+  const level = Math.floor(0.1 * Math.sqrt(xp));
+  const currentLevelXp = Math.pow(level / 0.1, 2);
+  const nextLevelXp = Math.pow((level + 1) / 0.1, 2);
+  const progress = Math.max(0, Math.min(1, (xp - currentLevelXp) / Math.max(1, nextLevelXp - currentLevelXp)));
+  const filled = Math.round(progress * 10);
+  const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
+  return `\`[${bar}] ${Math.round(progress * 100)}%\` (${xp.toLocaleString()} / ${Math.ceil(nextLevelXp).toLocaleString()} XP)`;
+}
+
+    if (customId === 'check_my_points') {
+      await safeAcknowledge(interaction, 'reply');
+      const leaderboard = db.getLeaderboard(100);
+      const rankIdx = leaderboard.findIndex(u => u.user_id === userId);
+      const userEntry = rankIdx >= 0 ? leaderboard[rankIdx] : { xp: 0, level: 0 };
+      const rankText = rankIdx >= 0 ? `#${rankIdx + 1}` : 'Unranked';
+      const embed = new EmbedBuilder()
+        .setColor(0x00F0FF)
+        .setAuthor({ name: `${interaction.user.username} • Points & Level`, iconURL: interaction.user.displayAvatarURL() })
+        .setDescription([
+          `• 🏆 **Server Rank:** **${rankText}**`,
+          `• ⭐ **Level:** **${userEntry.level}**`,
+          `• 📊 **Progress:** ${buildXpProgressBar(userEntry.xp)}`
+        ].join('\n'))
+        .setFooter({ text: 'Earn XP from Daily Trivia (+50 XP), Meme Drops (+5 XP), and Voice/Chat!' });
+      await safeEditOrReply(interaction, { embeds: [embed], ephemeral: true });
+      return;
+    }
+
+    if (customId === 'check_leaderboard') {
+      await safeAcknowledge(interaction, 'reply');
+      const entries = db.getLeaderboard(10);
+      const lines = entries.length
+        ? entries.map((e, i) => `**#${i + 1}** <@${e.user_id}> — **Lvl ${e.level}** (\`${e.xp.toLocaleString()} XP\`)`)
+        : ['No XP recorded yet. Play Daily Trivia or vote on Meme Drops to earn points!'];
+      const embed = new EmbedBuilder()
+        .setColor(0xFFD700)
+        .setTitle('🏆 GAMING SHAMING • XP LEADERBOARD')
+        .setDescription(lines.join('\n'))
+        .setFooter({ text: 'Top 10 Community Members' })
+        .setTimestamp();
+      await safeEditOrReply(interaction, { embeds: [embed], ephemeral: true });
+      return;
+    }
+
+    if (customId.startsWith('meme_fire_') || customId.startsWith('meme_mid_')) {
+      await safeAcknowledge(interaction, 'reply');
+      const voteKey = `${interaction.message.id}:${userId}`;
+      if (memeVotes.has(voteKey)) {
+        await safeEditOrReply(interaction, { content: '⚠️ You already voted on today\'s meme!', ephemeral: true });
+        return;
+      }
+      memeVotes.add(voteKey);
+      if (customId.startsWith('meme_fire_')) {
+        const xpRes = db.addXp(userId, 5);
+        await safeEditOrReply(interaction, {
+          content: `🔥 **Voted Fire! (+5 XP)**\n📈 **Level ${xpRes.level}** • ${buildXpProgressBar(xpRes.xp)}`,
+          ephemeral: true
+        });
+      } else {
+        await safeEditOrReply(interaction, { content: '💀 **Voted Mid!** Better luck tomorrow!', ephemeral: true });
+      }
+      return;
+    }
+
     if (customId.startsWith('trivia_')) {
       const parts = customId.split('_'); // trivia, qId, opt, optIdx
       const qId = parseInt(parts[1], 10);
@@ -921,7 +988,7 @@ client.on('interactionCreate', async interaction => {
               `**Correct Option:** **${trivia.options[trivia.answer]}**`,
               '',
               `💡 **Gaming Fact:** *${trivia.fact}*`,
-              `📈 **Level:** ${xpRes.level} (\`${xpRes.xp.toLocaleString()} XP\`)`
+              `📈 **Level ${xpRes.level}:** ${buildXpProgressBar(xpRes.xp)}`
             ].join('\n'))
             .setFooter({ text: 'Next daily trivia drop coming soon • GAMING SHAMING' })
             .setTimestamp();
@@ -2336,7 +2403,7 @@ async function dropDailyMeme(guild, dateKey) {
       return;
     }
 
-    const subreddits = ['gaming', 'memes', 'dankmemes'];
+    const subreddits = ['IndianGaming', 'gamingmemes', 'pcmasterrace', 'gaming'];
     let meme = null;
     for (const sub of subreddits) {
       try {
@@ -2362,7 +2429,27 @@ async function dropDailyMeme(guild, dateKey) {
 
     const row = new ActionRowBuilder().addComponents(
       new ButtonBuilder()
-        .setLabel('View on Reddit')
+        .setCustomId(`meme_fire_${dateKey}`)
+        .setLabel('Fire (+5 XP)')
+        .setEmoji('🔥')
+        .setStyle(ButtonStyle.Success),
+      new ButtonBuilder()
+        .setCustomId(`meme_mid_${dateKey}`)
+        .setLabel('Mid')
+        .setEmoji('💀')
+        .setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder()
+        .setCustomId('check_my_points')
+        .setLabel('My Points')
+        .setEmoji('📊')
+        .setStyle(ButtonStyle.Primary),
+      new ButtonBuilder()
+        .setCustomId('check_leaderboard')
+        .setLabel('Leaderboard')
+        .setEmoji('🏆')
+        .setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder()
+        .setLabel('Reddit')
         .setStyle(ButtonStyle.Link)
         .setURL(meme.postLink)
         .setEmoji('🔗')
@@ -2633,7 +2720,7 @@ async function checkDailyTriviaDrop(guild) {
           const sent = await gameChatCh.send({
             content: '🎮 **DAILY GAMING TRIVIA DROP!** First member to click the correct answer wins **+50 XP**!',
             embeds: [payload.embed],
-            components: [payload.row]
+            components: [payload.row, payload.statsRow]
           });
           db.recordAutomationFeed('daily_trivia', todayStr, trivia.q, trivia, gameChatCh.id, sent.id);
           console.log(`[DAILY_TRIVIA] Dropped trivia quiz for ${todayStr} in #${gameChatCh.name}`);
