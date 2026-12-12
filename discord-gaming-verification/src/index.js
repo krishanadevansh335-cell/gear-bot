@@ -2209,7 +2209,14 @@ client.on('voiceStateUpdate', async (oldState, newState) => {
     if (!guild || !member || member.user.bot) return;
 
     // 1. User joins the "Join to Create" generator channel
-    if (newState.channel && (newState.channel.name.includes('Click to Create') || newState.channel.name.includes('Join to Create'))) {
+    const CREATOR_VC_IDS = new Set([
+      '1567606516121600154', // ➕・Create Squad (General)
+      '1567542441991610368', // ➕・Create FPS Squad
+      '1567542409829810268', // ➕・Create Survival Squad
+      '1567541942588416020', // ➕・Create RPG Squad
+      '1567553565948387409', // ➕・Create BR Squad
+    ]);
+    if (newState.channel && (CREATOR_VC_IDS.has(newState.channel.id) || newState.channel.name.includes('Click to Create') || newState.channel.name.includes('Join to Create') || newState.channel.name.startsWith('➕・Create'))) {
       const parentCategory = newState.channel.parent;
       const cleanName = member.displayName.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'Gamer';
       
