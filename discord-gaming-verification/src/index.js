@@ -946,6 +946,43 @@ function buildXpProgressBar(xp) {
       return;
     }
 
+    if (customId === 'ticket_open_support' || customId === 'ticket_open_report') {
+      const isReport = customId === 'ticket_open_report';
+      const modal = new ModalBuilder()
+        .setCustomId(isReport ? 'modal_ticket_report' : 'modal_ticket_support')
+        .setTitle(isReport ? '🚨 Report a Member' : '🎫 Open Support Ticket');
+      const subjectInput = new TextInputBuilder()
+        .setCustomId('ticket_subject')
+        .setLabel(isReport ? 'Username / ID of member' : 'What do you need help with?')
+        .setStyle(TextInputStyle.Short)
+        .setRequired(true)
+        .setMaxLength(100);
+      const detailsInput = new TextInputBuilder()
+        .setCustomId('ticket_details')
+        .setLabel('Details (include any context)')
+        .setStyle(TextInputStyle.Paragraph)
+        .setRequired(true)
+        .setMaxLength(1000);
+      modal.addComponents(
+        new ActionRowBuilder().addComponents(subjectInput),
+        new ActionRowBuilder().addComponents(detailsInput)
+      );
+      await interaction.showModal(modal);
+      return;
+    }
+
+    if (customId === 'ticket_close') {
+      await safeAcknowledge(interaction, 'reply');
+      if (interaction.channel?.isThread()) {
+        await safeEditOrReply(interaction, { content: '🔒 Ticket closed by staff/user. Archiving thread...' });
+        await interaction.channel.setLocked(true).catch(() => {});
+        await interaction.channel.setArchived(true).catch(() => {});
+      } else {
+        await safeEditOrReply(interaction, { content: '🔒 Ticket closed.', ephemeral: true });
+      }
+      return;
+    }
+
     if (customId.startsWith('meme_fire_') || customId.startsWith('meme_mid_')) {
       await safeAcknowledge(interaction, 'reply');
       const voteKey = `${interaction.message.id}:${userId}`;
@@ -1592,6 +1629,47 @@ function buildXpProgressBar(xp) {
   if (interaction.isModalSubmit()) {
     const customId = interaction.customId;
     const userId = interaction.user.id;
+
+    if (customId === 'modal_ticket_support' || customId === 'modal_ticket_report') {
+      await safeAcknowledge(interaction, 'reply');
+      const isReport = customId === 'modal_ticket_report';
+      const subject = interaction.fields.getTextInputValue('ticket_subject').trim();
+      const details = interaction.fields.getTextInputValue('ticket_details').trim();
+      const ticketCh = interaction.guild.channels.cache.get('1581169356099027107') || interaction.guild.channels.cache.find(c => c.name.includes('reate-') && c.name.includes('icket'));
+      if (!ticketCh || !ticketCh.isTextBased()) {
+        await safeEditOrReply(interaction, { content: '❌ Ticket channel not found. Please contact Staff.', ephemeral: true });
+        return;
+      }
+      const thread = await ticketCh.threads.create({
+        name: `${isReport ? '🚨-report' : '🎫-ticket'}-${interaction.user.username}`.slice(0, 90),
+        type: ChannelType.PrivateThread,
+        invitable: false
+      });
+      await thread.members.add(userId).catch(() => {});
+      const staffRole = interaction.guild.roles.cache.find(r => r.name.toLowerCase() === 'staff');
+      const ticketEmbed = new EmbedBuilder()
+        .setColor(isReport ? 0xEF4444 : 0x00F0FF)
+        .setTitle(isReport ? `🚨 Member Report: ${subject}` : `🎫 Support Ticket: ${subject}`)
+        .setDescription([
+          `**Opened by:** <@${userId}>`,
+          `**Details:**\n${details}`
+        ].join('\n\n'))
+        .setTimestamp();
+      const closeRow = new ActionRowBuilder().addComponents(
+        new ButtonBuilder()
+          .setCustomId('ticket_close')
+          .setLabel('Close Ticket')
+          .setEmoji('🔒')
+          .setStyle(ButtonStyle.Danger)
+      );
+      await thread.send({
+        content: staffRole ? `<@&${staffRole.id}> <@${userId}>` : `<@${userId}>`,
+        embeds: [ticketEmbed],
+        components: [closeRow]
+      });
+      await safeEditOrReply(interaction, { content: `✅ Your private ticket has been opened: <#${thread.id}>`, ephemeral: true });
+      return;
+    }
 
     if (customId === 'market_sell_modal') {
       await safeAcknowledge(interaction, 'reply');
