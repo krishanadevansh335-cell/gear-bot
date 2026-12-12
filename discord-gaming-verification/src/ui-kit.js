@@ -31,14 +31,14 @@ export function buildControlCenterPayload({ humanCount = 33, activeSquads = 0, e
     .setAccentColor(BRAND.accent)
     .addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
-        `## ${BRAND.name}\nYour gaming community. Everything in one place.\n\n**Members:** \`${humanCount}\`  •  **Squads:** \`${activeSquads}\`  •  **Events:** \`${eventsCount}\`  •  **Service:** 🟢 Online`
+        `## PLAYER CONTROL CENTER\nPlay. Connect. Compete.\n\n**Players:** \`${humanCount}\`  •  **Active squads:** \`${activeSquads}\`  •  **Events:** \`${eventsCount}\``
       )
     )
     .addActionRowComponents(
       new ActionRowBuilder().addComponents(
         new StringSelectMenuBuilder()
           .setCustomId('cc_nav_select')
-          .setPlaceholder('Select a feature...')
+          .setPlaceholder('Explore features...')
           .addOptions(
             { label: 'Find Squad / LFG', value: 'find_squad', description: 'Create or join a gaming squad', emoji: '🎮' },
             { label: 'My Profile & Points', value: 'my_profile', description: 'View your level, XP & progress', emoji: '👤' },
@@ -50,10 +50,38 @@ export function buildControlCenterPayload({ humanCount = 33, activeSquads = 0, e
     )
     .addActionRowComponents(
       new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId('check_my_points').setLabel('My Profile').setStyle(ButtonStyle.Primary),
-        new ButtonBuilder().setCustomId('check_leaderboard').setLabel('Leaderboard').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('cc_find_squad_btn').setLabel('Find Squad').setStyle(ButtonStyle.Primary),
+        new ButtonBuilder().setCustomId('check_my_points').setLabel('My Profile').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('check_leaderboard').setLabel('Leaderboard').setStyle(ButtonStyle.Secondary)
+      )
+    )
+    .addActionRowComponents(
+      new ActionRowBuilder().addComponents(
         new ButtonBuilder().setCustomId('cc_open_pc_builder').setLabel('PC Builder').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('cc_events_btn').setLabel('Events').setStyle(ButtonStyle.Secondary),
         new ButtonBuilder().setCustomId('ticket_open_support').setLabel('Support').setStyle(ButtonStyle.Secondary)
+      )
+    );
+
+  return {
+    flags: MessageFlags.IsComponentsV2,
+    components: [container]
+  };
+}
+
+export function buildWelcomePanelPayload() {
+  const container = new ContainerBuilder()
+    .setAccentColor(BRAND.accent)
+    .addTextDisplayComponents(
+      new TextDisplayBuilder().setContent(
+        `## ${BRAND.name}\nPlay together. Find your squad. Level up.\nIndia's gaming and PC hardware community.\n\n**Get started**\n📖 Read the community rules.\n🛡️ Complete member verification.\n🎮 Explore your gaming dashboard.`
+      )
+    )
+    .addActionRowComponents(
+      new ActionRowBuilder().addComponents(
+        new ButtonBuilder().setCustomId('welcome_get_started').setLabel('Get Started').setStyle(ButtonStyle.Primary),
+        new ButtonBuilder().setLabel('Rules').setStyle(ButtonStyle.Link).setURL('https://discord.com/channels/924325170972340264/924522829490323516'),
+        new ButtonBuilder().setCustomId('verify_help_btn').setLabel('Help').setStyle(ButtonStyle.Secondary)
       )
     );
 

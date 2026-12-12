@@ -962,6 +962,37 @@ function buildXpProgressBar(xp) {
       }
     }
 
+    if (customId === 'welcome_get_started') {
+      await safeAcknowledge(interaction, 'reply');
+      await safeEditOrReply(interaction, {
+        content: '🛡️ **Step 1:** Read <#924522829490323516>\n✅ **Step 2:** Complete private verification in <#1566854065688813688> to unlock the server!',
+        ephemeral: true
+      });
+      return;
+    }
+
+    if (customId === 'cc_find_squad_btn') {
+      await safeAcknowledge(interaction, 'reply');
+      await safeEditOrReply(interaction, {
+        content: '🎮 Head to <#1567553522403385425> and use `/lfg` to create or join a gaming squad!',
+        ephemeral: true
+      });
+      return;
+    }
+
+    if (customId === 'cc_events_btn') {
+      await safeAcknowledge(interaction, 'reply');
+      const events = await interaction.guild.scheduledEvents.fetch().catch(() => null);
+      const count = events ? events.size : 0;
+      await safeEditOrReply(interaction, {
+        content: count > 0
+          ? `📅 There are **${count}** upcoming community event(s)! Check the Events tab at the top of the server.`
+          : '📅 No scheduled tournaments right now—stay tuned in <#1566922317697654895>!',
+        ephemeral: true
+      });
+      return;
+    }
+
     if (customId === 'cc_open_pc_builder') {
       await safeAcknowledge(interaction, 'reply');
       await safeEditOrReply(interaction, { ...buildPcBuilderPayload('75k'), ephemeral: true });
