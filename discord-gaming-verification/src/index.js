@@ -2344,7 +2344,7 @@ client.once('clientReady', async () => {
     // Auto-Voice: Ensure generator channel exists and clean up any orphaned empty squad rooms
     try {
       const gamingCat = guild.channels.cache.find(c => c.type === ChannelType.GuildCategory && (c.name.includes('GAMING') || c.id === '1567553467357204560'));
-      const existingGenerator = guild.channels.cache.find(c => c.type === ChannelType.GuildVoice && (c.name.includes('Click to Create') || c.name.includes('Join to Create')));
+      const existingGenerator = guild.channels.cache.find(c => c.type === ChannelType.GuildVoice && (c.id === '1567606516121600154' || c.name.includes('Create Squad') || c.name.includes('Click to Create') || c.name.includes('Join to Create')));
       if (!existingGenerator && gamingCat) {
         await guild.channels.create({
           name: '➕・Click to Create VC',
