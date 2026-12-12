@@ -6,6 +6,10 @@ import { createMcpServer } from "./mcp-server.js";
 
 async function main() {
   const config = loadConfig();
+  if (!config.mcpAuthToken || config.mcpAuthToken.trim() === "") {
+    console.error(`[Discord AI Control] Fatal: MCP_AUTH_TOKEN is required to start the HTTP server.`);
+    process.exit(1);
+  }
   const discordService = new DiscordService(config);
 
   // Attempt Discord connection
@@ -26,20 +30,17 @@ async function main() {
   // Active transports by session ID
   const transports: Map<string, SSEServerTransport> = new Map();
 
-  // Authentication Middleware
+  // Authentication Middleware (mandatory Bearer token)
   const authMiddleware = (req: Request, res: Response, next: NextFunction): void => {
-    // If an MCP_AUTH_TOKEN is configured, require Bearer token
-    if (config.mcpAuthToken && config.mcpAuthToken.trim() !== "") {
-      const authHeader = req.headers.authorization;
-      if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        res.status(401).json({ error: "Unauthorized: Missing or invalid Authorization header." });
-        return;
-      }
-      const token = authHeader.split(" ")[1];
-      if (token !== config.mcpAuthToken) {
-        res.status(403).json({ error: "Forbidden: Invalid authentication token." });
-        return;
-      }
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      res.status(401).json({ error: "Unauthorized: Missing or invalid Authorization header." });
+      return;
+    }
+    const token = authHeader.split(" ")[1];
+    if (token !== config.mcpAuthToken) {
+      res.status(403).json({ error: "Forbidden: Invalid authentication token." });
+      return;
     }
     next();
   };
@@ -90,11 +91,7 @@ async function main() {
     console.log(`[Discord AI Control] Remote MCP HTTP/SSE Server running on port ${port}`);
     console.log(`[Discord AI Control] SSE Endpoint: http://localhost:${port}/sse`);
     console.log(`[Discord AI Control] Healthcheck: http://localhost:${port}/health`);
-    if (config.mcpAuthToken) {
-      console.log(`[Discord AI Control] Authentication enabled (Bearer token check active).`);
-    } else {
-      console.warn(`[Discord AI Control] Caution: MCP_AUTH_TOKEN is not set. All endpoints are open.`);
-    }
+    console.log(`[Discord AI Control] Authentication enabled (Bearer token check active).`);
   });
 }
 

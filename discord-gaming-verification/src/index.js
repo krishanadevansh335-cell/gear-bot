@@ -572,11 +572,7 @@ async function finish(guild, userId, s) {
     if (r) await member.roles.add(r);
   }
 
-  // 5. Gender Role (Optional - only if explicitly chosen and not skipped)
-  if (s.answers.gender && s.answers.gender !== 'Prefer not to say' && s.answers.gender !== 'Skip') {
-    const r = await role(guild, s.answers.gender);
-    if (r) await member.roles.add(r);
-  }
+  // 5. Gender is kept strictly private in the database (no public role assigned)
 
   // 5b. Platform Roles (from Onboarding Question 2)
   if (Array.isArray(s.answers.platforms)) {
