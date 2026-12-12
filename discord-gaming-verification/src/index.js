@@ -1,4 +1,10 @@
 import 'dotenv/config';
+import {
+  buildHardwareDealCard,
+  buildSteamDealCard,
+  buildMemeCard,
+  buildPcBuilderPayload
+} from './ui-kit.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -910,6 +916,69 @@ function buildXpProgressBar(xp) {
   const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
   return `\`[${bar}] ${Math.round(progress * 100)}%\` (${xp.toLocaleString()} / ${Math.ceil(nextLevelXp).toLocaleString()} XP)`;
 }
+
+    if (customId === 'pc_builder_budget' && interaction.isStringSelectMenu()) {
+      await interaction.update(buildPcBuilderPayload(interaction.values[0]));
+      return;
+    }
+
+    if (customId === 'cc_nav_select' && interaction.isStringSelectMenu()) {
+      const choice = interaction.values[0];
+      if (choice === 'pc_builder') {
+        await safeAcknowledge(interaction, 'reply');
+        await safeEditOrReply(interaction, { ...buildPcBuilderPayload('75k'), ephemeral: true });
+        return;
+      }
+      if (choice === 'find_squad') {
+        await safeAcknowledge(interaction, 'reply');
+        await safeEditOrReply(interaction, { content: '🎮 Head to <#1567553522403385425> and use `/lfg` to create or join a squad!', ephemeral: true });
+        return;
+      }
+      if (choice === 'support') {
+        await safeAcknowledge(interaction, 'reply');
+        await safeEditOrReply(interaction, { content: '🎫 Open a private ticket or report a member in <#1581169356099027107>.', ephemeral: true });
+        return;
+      }
+      if (choice === 'my_profile') {
+        await safeAcknowledge(interaction, 'reply');
+        const leaderboard = db.getLeaderboard(100);
+        const rankIdx = leaderboard.findIndex(u => u.user_id === userId);
+        const userEntry = rankIdx >= 0 ? leaderboard[rankIdx] : { xp: 0, level: 0 };
+        const rankText = rankIdx >= 0 ? `#${rankIdx + 1}` : 'Unranked';
+        await safeEditOrReply(interaction, {
+          content: `👤 **${interaction.user.username}** • Rank **${rankText}** • Level **${userEntry.level}**\n${buildXpProgressBar(userEntry.xp)}`,
+          ephemeral: true
+        });
+        return;
+      }
+      if (choice === 'leaderboard') {
+        await safeAcknowledge(interaction, 'reply');
+        const entries = db.getLeaderboard(10);
+        const lines = entries.length
+          ? entries.map((e, i) => `**#${i + 1}** <@${e.user_id}> — Lvl ${e.level} (\`${e.xp.toLocaleString()} XP\`)`)
+          : ['No XP recorded yet.'];
+        await safeEditOrReply(interaction, { content: `🏆 **Leaderboard**\n${lines.join('\n')}`, ephemeral: true });
+        return;
+      }
+    }
+
+    if (customId === 'cc_open_pc_builder') {
+      await safeAcknowledge(interaction, 'reply');
+      await safeEditOrReply(interaction, { ...buildPcBuilderPayload('75k'), ephemeral: true });
+      return;
+    }
+
+    if (customId.startsWith('deal_save_')) {
+      await safeAcknowledge(interaction, 'reply');
+      await safeEditOrReply(interaction, { content: '✅ Deal saved! You can bookmark this message or click View Deal anytime.', ephemeral: true });
+      return;
+    }
+
+    if (customId.startsWith('deal_expired_')) {
+      await safeAcknowledge(interaction, 'reply');
+      await safeEditOrReply(interaction, { content: '🚩 Thanks! Marked as expired for Staff review.', ephemeral: true });
+      return;
+    }
 
     if (customId === 'check_my_points') {
       await safeAcknowledge(interaction, 'reply');
@@ -2493,43 +2562,14 @@ async function dropDailyMeme(guild, dateKey) {
 
     if (!meme) return;
 
-    const embed = new EmbedBuilder()
-      .setColor(0x00F0FF)
-      .setAuthor({ name: 'GAMING CONTROL CENTER // DAILY COMMUNITY MEME DROP', iconURL: guild.iconURL() || undefined })
-      .setTitle(`😂 ${meme.title}`)
-      .setImage(meme.url)
-      .setFooter({ text: `GAMING CONTROL CENTER • Daily 6:00 PM Drop [${dateKey}] • r/${meme.subreddit} (👍 ${meme.ups.toLocaleString()} upvotes)` })
-      .setTimestamp();
-
-    const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder()
-        .setCustomId(`meme_fire_${dateKey}`)
-        .setLabel('Fire (+5 XP)')
-        .setEmoji('🔥')
-        .setStyle(ButtonStyle.Success),
-      new ButtonBuilder()
-        .setCustomId(`meme_mid_${dateKey}`)
-        .setLabel('Mid')
-        .setEmoji('💀')
-        .setStyle(ButtonStyle.Secondary),
-      new ButtonBuilder()
-        .setCustomId('check_my_points')
-        .setLabel('My Points')
-        .setEmoji('📊')
-        .setStyle(ButtonStyle.Primary),
-      new ButtonBuilder()
-        .setCustomId('check_leaderboard')
-        .setLabel('Leaderboard')
-        .setEmoji('🏆')
-        .setStyle(ButtonStyle.Secondary),
-      new ButtonBuilder()
-        .setLabel('Reddit')
-        .setStyle(ButtonStyle.Link)
-        .setURL(meme.postLink)
-        .setEmoji('🔗')
-    );
-
-    const sent = await memeCh.send({ embeds: [embed], components: [row] });
+    const sent = await memeCh.send(buildMemeCard({
+      title: meme.title,
+      url: meme.url,
+      postLink: meme.postLink,
+      subreddit: meme.subreddit,
+      ups: meme.ups,
+      dateKey
+    }));
     db.recordAutomationFeed('daily_meme', dateKey, meme.title, meme, memeCh.id, sent.id);
     console.log(`[DAILY_MEME] Published daily meme drop for ${dateKey}: "${meme.title}"`);
   } catch (err) {
