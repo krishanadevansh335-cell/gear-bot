@@ -156,3 +156,25 @@ export function buildPcBuilderPayload(budgetKey = '75k') {
 
   return { embeds: [embed], components: [row] };
 }
+
+export function buildVerificationPanelPayload() {
+  const container = new ContainerBuilder()
+    .setAccentColor(BRAND.accent)
+    .addTextDisplayComponents(
+      new TextDisplayBuilder().setContent(
+        `## Member Verification\nWelcome to **${BRAND.name}**.\nComplete verification to unlock the community.\n\n🛡️ Private verification\n⏱️ Quick setup\n🔒 Your personal information stays private`
+      )
+    )
+    .addActionRowComponents(
+      new ActionRowBuilder().addComponents(
+        new ButtonBuilder().setCustomId('verify_start_btn').setLabel('Start Verification').setStyle(ButtonStyle.Primary),
+        new ButtonBuilder().setCustomId('verify_status_btn').setLabel('Check Status').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('verify_help_btn').setLabel('Help').setStyle(ButtonStyle.Secondary)
+      )
+    );
+
+  return {
+    flags: MessageFlags.IsComponentsV2,
+    components: [container]
+  };
+}

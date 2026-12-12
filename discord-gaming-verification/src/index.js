@@ -1111,6 +1111,15 @@ function buildXpProgressBar(xp) {
       return;
     }
 
+    if (customId === 'verify_help_btn') {
+      await safeAcknowledge(interaction, 'reply');
+      await safeEditOrReply(interaction, {
+        content: '🛡️ **Verification Help**\nClick **Start Verification** to complete the quick private setup. If you have any trouble, open a private ticket in <#1581169356099027107>.',
+        ephemeral: true
+      });
+      return;
+    }
+
     // Start / Status entry points
     if (customId === 'verify_start_btn') {
       await safeAcknowledge(interaction, 'reply');
